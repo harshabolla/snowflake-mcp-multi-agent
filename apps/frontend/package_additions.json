@@ -1,0 +1,27 @@
+{
+  "_comment_dependencies": "Confirm these exist in apps/frontend/package.json 'dependencies' — add any missing ones. Versions shown are what the delivered components (ChatMessage, ActionCard, GuidelinePanel, ExecutionTrace, DocumentUpload) rely on.",
+  "dependencies_required": {
+    "next": "^16.3.8",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "recharts": "^2.12.0",
+    "lucide-react": "^0.400.0"
+  },
+
+  "_comment_devDependencies": "FIX for the ERESOLVE conflict you hit: eslint-config-next@16.3.8 requires eslint>=9.0.0, but your package.json pins eslint@^8.57.0. Update to eslint@^9.",
+  "devDependencies_fix": {
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.3.8",
+    "typescript": "^5.4.0",
+    "@types/react": "^18.3.0",
+    "@types/node": "^20.0.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  },
+
+  "_install_commands": [
+    "npm install eslint@^9 --save-dev",
+    "npm install"
+  ]
+}

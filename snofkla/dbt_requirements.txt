@@ -1,0 +1,16 @@
+# =============================================================================
+# dbt/requirements.txt — only needed if you stand up a REAL dbt project
+# (replaces the hardcoded DBT_MANIFEST dict in app/tools/dbt_tools.py with
+# a real target/manifest.json via `dbt docs generate`)
+# =============================================================================
+
+dbt-core>=1.7.0,<1.9.0
+dbt-snowflake>=1.7.0,<1.9.0    # install this adapter since your warehouse target is Snowflake
+# dbt-duckdb>=1.7.0,<1.9.0    # uncomment instead if modeling locally against DuckDB
+
+# Install and run from the dbt/ directory:
+#   pip install -r requirements.txt
+#   dbt debug              # verify profiles.yml connection
+#   dbt run
+#   dbt test
+#   dbt docs generate      # produces target/manifest.json for real lineage

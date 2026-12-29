@@ -1,0 +1,33 @@
+# Target path: dbt/models/marts/schema.yml
+# dbt tests — validates data quality automatically on every `dbt test` run.
+version: 2
+
+models:
+  - name: fct_sales_monthly
+    description: "Monthly sales rollup by product/region/channel — primary table for the AI cockpit's SQL agent."
+    columns:
+      - name: product_id
+        description: "Product identifier"
+        tests:
+          - not_null
+      - name: net_sales
+        description: "Revenue after discounts — core metric"
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+
+  - name: int_sales_enriched
+    description: "Sales facts joined with product/region/channel/date dimensions."
+    columns:
+      - name: sale_id
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: source('raw', 'dim_product')
+              field: product_id

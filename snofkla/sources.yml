@@ -1,0 +1,14 @@
+# Target path: dbt/models/staging/sources.yml
+version: 2
+
+sources:
+  - name: raw
+    database: OPELLA_DW
+    schema: PUBLIC
+    tables:
+      - name: fact_sales
+      - name: fact_inventory
+      - name: dim_product
+      - name: dim_region
+      - name: dim_channel
+      - name: dim_date

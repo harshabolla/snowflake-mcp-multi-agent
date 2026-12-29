@@ -1,0 +1,19 @@
+# Target path: dbt/profiles.yml
+# NEVER commit this file with real credentials filled in — add it to .gitignore.
+# Uses the DEDICATED dbt service user (opella_dbt), NOT the app's read-only
+# opella_svc user — dbt needs CREATE privileges that the app must never have.
+
+opella_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('DBT_SNOWFLAKE_USER', 'opella_dbt') }}"
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}"
+      role: OPELLA_DBT_ROLE
+      database: OPELLA_DW
+      warehouse: OPELLA_WH
+      schema: PUBLIC
+      threads: 4
+      client_session_keep_alive: False
